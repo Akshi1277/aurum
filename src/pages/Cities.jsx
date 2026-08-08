@@ -45,7 +45,7 @@ const Cities = () => {
             <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem', textAlign: 'center' }}>
               <div>
                 <span className="text-caption" style={{ color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>YoY Appreciation</span>
-                <h3 className="text-display" style={{ color: '#2A9D8F', fontSize: '2.5rem', marginTop: '0.5rem' }}>{currentCity.appreciation}</h3>
+                <h3 className="text-display" style={{ color: '#D4AF37', fontSize: '2.5rem', marginTop: '0.5rem' }}>{currentCity.appreciation}</h3>
               </div>
               <div>
                 <span className="text-caption" style={{ color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Average Luxury Rate</span>
@@ -120,7 +120,7 @@ const Cities = () => {
                 >
                   <img src={city.img} alt={city.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 50%)', padding: '2.5rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-                    <span style={{ color: '#2A9D8F', fontWeight: 700, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>
+                    <span style={{ color: '#D4AF37', fontWeight: 700, fontSize: '0.875rem', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>
                       {city.appreciation}
                     </span>
                     <h2 className="text-display" style={{ color: 'white', fontSize: '2.5rem', marginBottom: '0.5rem' }}>{city.name}</h2>

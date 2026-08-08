@@ -114,7 +114,7 @@ const Home = ({ onOpenModal }) => {
       <section ref={heroRef} style={{ height: '100vh', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', background: 'var(--bg-primary)' }}>
         <motion.div style={{ position: 'absolute', inset: 0, zIndex: 0, scale: bgScale, y: bgY }}>
            <img 
-              src="/images/mumbai_hero_skyline_hd.png" 
+              src="/images/nightskyline2.png" 
               alt="Mumbai Skyline" 
               style={{ 
                 width: '100%', 

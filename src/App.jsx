@@ -63,7 +63,7 @@ const AppContent = () => {
       <LoadingScreen />
       <ScrollToTop />
       <Navbar onOpenModal={openBriefingModal} />
-      <div style={{ paddingTop: isHome ? 0 : '5rem' }}>
+      <div style={{ paddingTop: isHome ? 0 : '5rem', backgroundColor: isHome ? 'transparent' : 'var(--text-primary)' }}>
         <Routes>
           <Route path="/" element={<Home onOpenModal={openBriefingModal} />} />
           <Route path="/builders" element={<Builders />} />
