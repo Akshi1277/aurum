@@ -38,11 +38,11 @@ const Navbar = ({ onOpenModal }) => {
       background: isTransparent 
         ? 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)' 
         : 'var(--text-primary)',
-      borderBottom: isTransparent ? 'none' : '1px solid rgba(255, 255, 255, 0.1)',
-      boxShadow: isTransparent ? 'none' : '0 10px 30px rgba(0,0,0,0.5)',
+      borderBottom: 'none',
+      boxShadow: 'none',
       zIndex: 1000,
       padding: '1.25rem 0',
-      transition: 'background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease'
+      transition: 'background 0.3s ease, box-shadow 0.3s ease'
     }}>
       <div className="container" style={{
         display: 'flex',
@@ -59,7 +59,6 @@ const Navbar = ({ onOpenModal }) => {
               <Link to="/builders" style={{ color: location.pathname === '/builders' ? '#D4AF37' : 'rgba(255, 255, 255, 0.9)', textDecoration: 'none', transition: 'var(--transition-fast)' }}>Top Developers</Link>
               <Link to="/portfolio" style={{ color: location.pathname === '/portfolio' ? '#D4AF37' : 'rgba(255, 255, 255, 0.9)', textDecoration: 'none', transition: 'var(--transition-fast)' }}>Trophy Portfolio</Link>
               <Link to="/cities" style={{ color: location.pathname.startsWith('/cities') ? '#D4AF37' : 'rgba(255, 255, 255, 0.9)', textDecoration: 'none', transition: 'var(--transition-fast)' }}>Mumbai Corridors</Link>
-              <Link to="/advisory" style={{ color: location.pathname === '/advisory' ? '#D4AF37' : 'rgba(255, 255, 255, 0.9)', textDecoration: 'none', transition: 'var(--transition-fast)' }}>NRI Advisory</Link>
             </div>
             
             <button 

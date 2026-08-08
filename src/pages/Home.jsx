@@ -8,37 +8,15 @@ import { MumbaiInfraMap } from '../components/MumbaiInfraMap';
 
 
 const TiltCard = ({ children, className, style }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    x.set(mouseX / width - 0.5);
-    y.set(mouseY / height - 0.5);
-  };
-  const handleMouseLeave = () => {
-    x.set(0); y.set(0);
-  };
-
   return (
-    <motion.div
+    <div
       className={className}
-      style={{ ...style, rotateX, rotateY, transformStyle: "preserve-3d" }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      style={{ ...style }}
     >
-      <div style={{ transform: "translateZ(30px)", width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
         {children}
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -439,41 +417,6 @@ const Home = ({ onOpenModal }) => {
         </div>
       </section>
 
-      {/* 5. INSTITUTIONAL DUE DILIGENCE */}
-      <section className="section-padding" style={{ background: 'var(--bg-secondary)', borderTop: '1px solid rgba(0,0,0,0.08)' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <span className="text-eyebrow" style={{ display: 'block', marginBottom: '1rem', color: 'var(--accent-terracotta)' }}>Risk Management</span>
-            <h2 className="text-display" style={{ fontSize: 'clamp(2.5rem, 4vw, 4rem)' }}>The Aurum Institutional Standard.</h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '2.5rem' }}>
-            <div style={{ background: 'white', padding: '2.5rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(0,0,0,0.08)' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--accent-terracotta)' }}>🔍</div>
-              <h3 className="text-title" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Mumbai Title Search</h3>
-              <p className="text-body" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                30-year historical title search conducted by tier-1 law firms ensuring 100% litigation-free Mumbai land ownership.
-              </p>
-            </div>
-
-            <div style={{ background: 'white', padding: '2.5rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(0,0,0,0.08)' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '1rem', color: '#2A9D8F' }}>🛡️</div>
-              <h3 className="text-title" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>MahaRERA Escrow Lock-in</h3>
-              <p className="text-body" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                Verification of active MahaRERA registration numbers and 70% buyer fund lock-in inside designated project escrow accounts.
-              </p>
-            </div>
-
-            <div style={{ background: 'white', padding: '2.5rem', borderRadius: 'var(--radius-md)', border: '1px solid rgba(0,0,0,0.08)' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '1rem', color: '#0A4D68' }}>🏗️</div>
-              <h3 className="text-title" style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Coastal & Quality Clearance</h3>
-              <p className="text-body" style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                CRZ clearances, sea-facing structural integrity audits, and high-DPI drone construction monitoring.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 5.5 REMOVED COMPLEX CALCULATOR SECTION FOR STREAMLINED ELEGANCE */}
 

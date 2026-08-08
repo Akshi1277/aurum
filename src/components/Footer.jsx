@@ -32,7 +32,6 @@ const Footer = ({ onOpenModal }) => {
               <Link to="/builders" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}>Top Developers</Link>
               <Link to="/portfolio" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}>Trophy Portfolio</Link>
               <Link to="/cities" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}>City Market Guides</Link>
-              <Link to="/advisory" style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}>NRI Advisory Desk</Link>
             </div>
           </div>
           
@@ -61,8 +60,7 @@ const Footer = ({ onOpenModal }) => {
         }}>
           <p>© {new Date().getFullYear()} Aurum Estates India. All rights reserved.</p>
           <div style={{ display: 'flex', gap: '2rem' }}>
-            <Link to="/advisory" style={{ color: 'inherit', textDecoration: 'none' }}>FEMA Compliance</Link>
-            <Link to="/advisory" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</Link>
+            <span style={{ color: 'inherit', textDecoration: 'none', cursor: 'default' }}>Privacy Policy</span>
           </div>
         </div>
       </div>
