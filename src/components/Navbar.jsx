@@ -5,6 +5,7 @@ import { CrownLogo } from './CrownLogo';
 const Navbar = ({ onOpenModal }) => {
   const location = useLocation();
   const [scrolled, setScrolled] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -93,11 +94,40 @@ const Navbar = ({ onOpenModal }) => {
             </button>
           </>
         ) : (
-          <button style={{ background: 'none', border: 'none', color: 'white', fontSize: '1.5rem' }}>
-            <i className="ph ph-list"></i>
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            style={{ background: 'none', border: 'none', color: 'white', fontSize: '1.5rem', cursor: 'pointer' }}
+          >
+            <i className={mobileMenuOpen ? "ph ph-x" : "ph ph-list"}></i>
           </button>
         )}
       </div>
+
+      {isMobile && mobileMenuOpen && (
+        <div style={{ 
+          position: 'absolute', 
+          top: '100%', 
+          left: 0, 
+          right: 0, 
+          background: 'var(--text-primary)', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          padding: '1.5rem', 
+          gap: '1.5rem', 
+          borderTop: '1px solid rgba(255,255,255,0.1)',
+          boxShadow: '0 10px 20px rgba(0,0,0,0.2)'
+        }}>
+          <Link to="/builders" onClick={() => setMobileMenuOpen(false)} style={{ color: 'white', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Top Developers</Link>
+          <Link to="/portfolio" onClick={() => setMobileMenuOpen(false)} style={{ color: 'white', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Trophy Portfolio</Link>
+          <Link to="/cities" onClick={() => setMobileMenuOpen(false)} style={{ color: 'white', textDecoration: 'none', fontSize: '1.1rem', fontWeight: 600 }}>Mumbai Corridors</Link>
+          <button 
+            onClick={() => { setMobileMenuOpen(false); onOpenModal && onOpenModal('Navbar Schedule Briefing'); }}
+            style={{ padding: '0.75rem', background: '#D4AF37', color: 'black', border: 'none', borderRadius: '2rem', fontWeight: 700, marginTop: '0.5rem', cursor: 'pointer' }}
+          >
+            Schedule Briefing
+          </button>
+        </div>
+      )}
     </nav>
   );
 };

@@ -147,27 +147,29 @@ const Home = ({ onOpenModal }) => {
                 display: 'flex', 
                 alignItems: 'center', 
                 maxWidth: '750px', 
+                width: '100%',
                 margin: '0 auto',
                 background: '#0A0A0A',
                 borderRadius: '4rem',
-                padding: '0.6rem 0.6rem 0.6rem 2rem',
+                padding: isMobile ? '0.4rem' : '0.6rem 0.6rem 0.6rem 2rem',
                 boxShadow: '0 30px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08)'
               }}
             >
-              <i className="ph ph-map-pin" style={{ fontSize: '1.25rem', color: 'rgba(255,255,255,0.4)', marginRight: '1rem' }}></i>
+              <i className="ph ph-map-pin" style={{ fontSize: '1.25rem', color: 'rgba(255,255,255,0.4)', marginLeft: isMobile ? '0.5rem' : 0, marginRight: isMobile ? '0.5rem' : '1rem' }}></i>
               <input 
                 type="text" 
                 value={heroSearch}
                 onChange={(e) => setHeroSearch(e.target.value)}
-                placeholder="Search Bandra, Altamount Road, or Lodha..." 
+                placeholder={isMobile ? "Search locations..." : "Search Bandra, Altamount Road, or Lodha..."} 
                 className="hero-search-solid"
                 style={{ 
                   flex: 1, 
+                  minWidth: 0,
                   border: 'none', 
                   outline: 'none', 
                   background: 'transparent', 
                   color: '#FFFFFF', 
-                  fontSize: '1.1rem', 
+                  fontSize: isMobile ? '0.9rem' : '1.1rem', 
                   fontFamily: 'var(--font-body)',
                   fontWeight: 400
                 }} 
@@ -181,8 +183,8 @@ const Home = ({ onOpenModal }) => {
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '0.75rem',
-                  padding: '1rem 2rem',
+                  gap: isMobile ? '0.25rem' : '0.75rem',
+                  padding: isMobile ? '0.75rem 1rem' : '1rem 2rem',
                   borderRadius: '3rem',
                   fontSize: '0.9rem',
                   fontWeight: 600,
@@ -594,7 +596,7 @@ const Home = ({ onOpenModal }) => {
               
               {/* Elevated Lead Capture Form */}
               <motion.div variants={fadeUp} style={{ gridColumn: isMobile ? '1 / -1' : 'span 7' }}>
-                <div style={{ background: 'white', border: '1px solid rgba(0,0,0,0.1)', padding: '4rem', borderRadius: 'var(--radius-lg)', boxShadow: '0 30px 60px rgba(0,0,0,0.06)' }}>
+                <div style={{ background: 'white', border: '1px solid rgba(0,0,0,0.1)', padding: isMobile ? '2rem' : '4rem', borderRadius: 'var(--radius-lg)', boxShadow: '0 30px 60px rgba(0,0,0,0.06)' }}>
                   <h3 className="text-title" style={{ fontSize: '2rem', marginBottom: '2rem', color: 'var(--text-primary)' }}>Request a Private Consultation</h3>
                   
                   {consultationSuccess ? (
@@ -604,11 +606,11 @@ const Home = ({ onOpenModal }) => {
                     </div>
                   ) : (
                     <form onSubmit={(e) => { e.preventDefault(); setConsultationSuccess(true); }} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.5rem' }}>
                         <input className="hardened-input" type="text" required placeholder="Full Name" />
                         <input className="hardened-input" type="email" required placeholder="Email Address" />
                       </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1.5rem' }}>
                         <input className="hardened-input" type="tel" required placeholder="Phone / WhatsApp Number" />
                         <select className="hardened-input">
                           <option style={{ background: 'white', color: 'black' }}>United States</option>
@@ -634,7 +636,7 @@ const Home = ({ onOpenModal }) => {
       {/* 10. GRAND PRE-FOOTER INSTITUTIONAL STATS BANNER */}
       <section style={{ background: '#0F172A', color: 'white', padding: '6rem 0', borderTop: '1px solid rgba(212, 175, 55, 0.3)' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem', textAlign: 'center', marginBottom: '4rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '3rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: '2rem', textAlign: 'center', marginBottom: '4rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '3rem' }}>
             <div>
               <p style={{ fontSize: '3.25rem', fontWeight: 800, fontFamily: 'var(--font-display)', color: '#D4AF37' }}>₹2,500+ Cr</p>
               <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)', textTransform: 'uppercase', letterSpacing: '0.1em', marginTop: '0.5rem' }}>Transaction Volume</p>

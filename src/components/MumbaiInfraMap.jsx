@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export const MumbaiInfraMap = () => {
   const [selectedInfra, setSelectedInfra] = useState(0);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const infraProjects = [
     {
@@ -37,10 +44,10 @@ export const MumbaiInfraMap = () => {
       background: 'white',
       borderRadius: 'var(--radius-lg)',
       border: '1px solid rgba(0,0,0,0.08)',
-      padding: '4rem 3rem',
+      padding: isMobile ? '2rem 1.5rem' : '4rem 3rem',
       boxShadow: '0 20px 40px rgba(0,0,0,0.04)'
     }}>
-      <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+      <div style={{ textAlign: 'center', marginBottom: isMobile ? '2rem' : '3.5rem' }}>
         <span className="text-eyebrow" style={{ display: 'block', marginBottom: '1rem', color: 'var(--accent-terracotta)' }}>Infra-Led Capital Growth</span>
         <h2 className="text-display" style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)', color: 'var(--text-primary)' }}>
           Mumbai Infrastructure Catalyst Index.
@@ -51,7 +58,7 @@ export const MumbaiInfraMap = () => {
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '3rem', borderBottom: '1px solid rgba(0,0,0,0.1)', paddingBottom: '1rem' }}>
+      <div style={{ display: 'flex', gap: '1rem', marginBottom: '3rem', borderBottom: '1px solid rgba(0,0,0,0.1)', paddingBottom: '1rem', overflowX: 'auto', whiteSpace: 'nowrap', WebkitOverflowScrolling: 'touch' }}>
         {infraProjects.map((proj, idx) => (
           <button
             key={idx}
@@ -77,7 +84,7 @@ export const MumbaiInfraMap = () => {
       </div>
 
       {/* Main Feature Display */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'center' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '3rem', alignItems: 'center' }}>
         <div style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden', height: '380px', position: 'relative' }}>
           <img src={active.img} alt={active.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           <div style={{ position: 'absolute', top: '1.5rem', left: '1.5rem', background: '#2A9D8F', color: 'white', padding: '0.5rem 1rem', borderRadius: '2rem', fontSize: '0.8rem', fontWeight: 700 }}>
