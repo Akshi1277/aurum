@@ -71,10 +71,11 @@ export const BriefingModal = ({ isOpen, onClose, defaultInterest = '' }) => {
                 fontSize: '1.25rem',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center'
+                justifyContent: 'center',
+                zIndex: 10
               }}
             >
-              ×
+              <span style={{ pointerEvents: 'none', userSelect: 'none' }}>×</span>
             </button>
             <span style={{ fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.7, display: 'block', marginBottom: '0.5rem' }}>
               Crown Advisory Concierge
